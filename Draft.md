@@ -29,3 +29,25 @@ void main() {
     c += a; // R2 contains 14 now
 }
 ```
+
+To prevent mistakes, *Pdc* raises compile error when two variables use the same register. So, when a variable isn't used anymore, you should put a `destroy` statement:
+
+```c
+void main() {
+    word a: R0 = 0;
+    word b1: R1 = 7;
+    a += b1;
+    destroy b1;
+    word b2: R1 = 3;
+    a += b2; // R0 is now 10
+}
+```
+
+*Pdc* will also rsise error when you're reading a variable that has never been set (or initialized). Like this:
+
+```c
+void main() {
+    word a: R0;
+    word b: R1 = a; // won't compile
+}
+```
